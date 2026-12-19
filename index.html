@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d0e">
+  <meta name="description" content="Five-second browser mouse polling test. Measures delivered rate, coalesced burst loss, and interval jitter locally.">
+  <title>Mouse polling rate test - FramePulse 8K</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <div class="wordmark">
+        <svg viewBox="0 0 40 32" width="32" height="26" fill="none" aria-hidden="true">
+          <path d="M1 17H8L13 3L20 29L26 10L30 17H39" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+        </svg>
+        FramePulse <span>8K</span>
+      </div>
+      <nav aria-label="Language / 言語">
+        <button type="button" lang="en" aria-pressed="true" id="en">English</button>
+        <button type="button" lang="ja" aria-pressed="false" id="ja">日本語</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1 data-ja="マウスのポーリングレート測定">Mouse polling rate test</h1>
+      <p data-ja="5秒間、一定の速さでマウスを動かす。実効レート、まとめ送り率、間隔のばらつきを測る。">Move the mouse steadily for 5 seconds. Measures delivered rate, coalesced burst ratio, and interval jitter.</p>
+    </div>
+    <noscript>Enable JavaScript to run the test. 測定には JavaScript が必要です。</noscript>
+    <section class="instrument" aria-labelledby="status">
+      <div class="scope">
+        <canvas id="dial" aria-hidden="true"></canvas>
+        <div class="scope-top">
+          <span id="status" role="status" aria-live="polite">Ready</span>
+          <span id="source"></span>
+        </div>
+        <div class="control">
+          <div class="clock" aria-hidden="true"><span id="clock">5.0</span><span id="seconds">s</span></div>
+          <button id="action" type="button" disabled>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M3 1.5V14.5L14 8Z"/><rect x="3" y="3" width="10" height="10"/>
+            </svg>
+            <span id="action-label">Start</span>
+          </button>
+        </div>
+        <div class="scope-bottom">
+          <span><span id="count">0</span> <span data-ja="サンプル">samples</span></span>
+          <span data-ja="ローカル計測">local</span>
+        </div>
+      </div>
+      <div class="readings">
+        <div class="readout">
+          <div>
+            <h2 data-ja="実効レート">Effective rate</h2>
+            <div class="rate" data-empty="true"><span id="effective">--</span><span>Hz</span></div>
+          </div>
+          <div class="grade">
+            <span data-ja="安定度">Grade</span>
+            <strong id="grade" data-empty="true">--</strong>
+          </div>
+        </div>
+        <dl>
+          <div><dt data-ja="推定公称レート">Estimated nominal</dt><dd><span id="nominal">--</span> Hz</dd></div>
+          <div><dt data-ja="まとめ送り率">Coalesced burst</dt><dd><span id="loss">--</span> %</dd></div>
+        </dl>
+        <figure>
+          <figcaption>
+            <span data-ja="間隔のばらつき">Interval jitter</span>
+            <span>σ <strong id="sigma">--</strong> ms</span>
+          </figcaption>
+          <canvas id="histogram" role="img" aria-label="Interval jitter"></canvas>
+        </figure>
+      </div>
+    </section>
+    <p id="notice" role="status" hidden></p>
+    <div class="footnote">
+      <span data-ja="ブラウザ内で完結。外部送信なし。数値はブラウザ経由の観測値。">Runs locally in this browser. Zero network upload. Figures reflect browser event delivery.</span>
+    </div>
+    <details>
+      <summary data-ja="計算方法">Measurement method</summary>
+      <div class="method">
+        <p data-ja="実効レートは、5秒間にブラウザへ個別に届いたイベント回数を5で割った値。pointerrawupdate を優先し、非対応環境では pointermove にフォールバックする（後者は画面リフレッシュレートの上限を受ける）。">Effective rate counts distinct pointer deliveries over five seconds, divided by five. Uses pointerrawupdate when available and falls back to pointermove, which is capped by display refresh.</p>
+        <p data-ja="1イベントに複数サンプルが束ねられて届く場合、2件目以降の比率を「まとめ送り率」として集計する。これはブラウザ配送段階の結合率であり、USBパケット損失とは別指標。">Coalesced burst is the fraction of samples beyond the first in each delivery. It measures browser-side batching rather than raw USB packet loss.</p>
+        <p data-ja="推定公称レートは、200 ms ごとの窓レートの90パーセンタイルを標準値（125〜8,000 Hz）へ照合し、差が25%以内なら表示する。">Nominal rate takes the 90th percentile of 200 ms window rates and snaps to the nearest standard setting (125 to 8,000 Hz) within 25%.</p>
+        <p data-ja="ヒストグラムは各サンプル間隔と平均の差（ms）、σ は標準偏差。安定度は（σ / 平均間隔）とまとめ送り率の大きい方で判定する：5%以下 A+、10%以下 A、20%以下 B、35%以下 C、50%以下 D、超過 F。ブラウザの時刻丸めがばらつきを増やす場合がある。">The histogram plots interval deviation from the mean (ms); σ is population standard deviation. Grade takes max(σ / mean, coalesced burst): A+ ≤ 5%, A ≤ 10%, B ≤ 20%, C ≤ 35%, D ≤ 50%, F above. Browser timestamp quantization can inflate σ.</p>
+      </div>
+    </details>
+    <section class="desktop" aria-labelledby="desktop-title">
+      <div>
+        <h2 id="desktop-title" data-ja="FramePulse 8K (Windows x64 CLI)">FramePulse 8K for Windows</h2>
+        <p data-ja="Windows Raw Input と QPC で直接計測し、オーバーラッピング・アラン偏差と USB トポロジを出力する。Pro では PresentMon / ETW との遅延相関分析と 1200×675 PNG カード生成に対応。">Native Windows x64 CLI. Reads Raw Input directly on QPC, computes overlapping Allan deviation and USB host topology. Pro adds PresentMon/ETW lag correlation and 1200×675 PNG cards.</p>
+      </div>
+      <div class="stores">
+        <button disabled type="button" id="polar"><span>Polar.sh <b>$6.99</b></span><small data-ja="販売準備中">Coming soon</small></button>
+        <button disabled type="button" id="steam"><span>Steam Utilities <b>$6.99</b></span><small data-ja="販売準備中">Coming soon</small></button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
