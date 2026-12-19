@@ -2,7 +2,8 @@
 
 Passive Windows x64 tool and zero-upload browser tester for measuring real mouse polling delivery, USB coalescing bursts, overlapping Allan deviation, and frame-time / DPC lag correlation.
 
-- **Live browser test (no upload):** https://osukeaso.github.io/framepulse-8k/
+- **Live browser test (no upload):** https://framepulse-8k.pages.dev/ (mirror: https://osukeaso.github.io/framepulse-8k/)
+- **Instant offline Pro key (Base USDC):** https://polar-license-worker.x402-arbitrage-node.workers.dev/buy?product=framepulse-8k
 - **Windows x64 binary (`v1.0.0`):** https://github.com/osukeaso/framepulse-8k/releases/tag/v1.0.0 (`FramePulse8K.exe`)
 
 ![Sample 1200x675 oscilloscope card](sample_card.png)
