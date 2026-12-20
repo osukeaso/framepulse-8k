@@ -1,22 +1,40 @@
 /*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+
+/
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp
   Cross-Origin-Resource-Policy: same-origin
-  X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
-  Referrer-Policy: no-referrer
   Permissions-Policy: camera=(), microphone=(), geolocation=(), usb=(), payment=()
 
+/index.html
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  Cross-Origin-Resource-Policy: same-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), usb=(), payment=()
+
+/legal
+  Content-Security-Policy: default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'
+  X-Frame-Options: DENY
+
+/legal.html
+  Content-Security-Policy: default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'
+  X-Frame-Options: DENY
+
 /checkout
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.paddle.com; style-src 'self' 'unsafe-inline' https://cdn.paddle.com; frame-src https://*.paddle.com https://paddle.com; connect-src 'self' https://*.paddle.com https://paddle.com https://polar-license-worker.x402-arbitrage-node.workers.dev; img-src 'self' data: https://*.paddle.com; font-src 'self' data: https://*.paddle.com; base-uri 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.paddle.com https://*.paddle.com; style-src 'self' 'unsafe-inline' https://cdn.paddle.com https://*.paddle.com; frame-src https://*.paddle.com https://paddle.com; connect-src 'self' https://*.paddle.com https://paddle.com https://polar-license-worker.x402-arbitrage-node.workers.dev; img-src 'self' data: https://*.paddle.com; font-src 'self' data: https://*.paddle.com; base-uri 'self'; frame-ancestors 'none'
   Cross-Origin-Opener-Policy: unsafe-none
   Cross-Origin-Embedder-Policy: unsafe-none
   Cross-Origin-Resource-Policy: cross-origin
   Permissions-Policy: payment=*
 
 /checkout.html
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.paddle.com; style-src 'self' 'unsafe-inline' https://cdn.paddle.com; frame-src https://*.paddle.com https://paddle.com; connect-src 'self' https://*.paddle.com https://paddle.com https://polar-license-worker.x402-arbitrage-node.workers.dev; img-src 'self' data: https://*.paddle.com; font-src 'self' data: https://*.paddle.com; base-uri 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.paddle.com https://*.paddle.com; style-src 'self' 'unsafe-inline' https://cdn.paddle.com https://*.paddle.com; frame-src https://*.paddle.com https://paddle.com; connect-src 'self' https://*.paddle.com https://paddle.com https://polar-license-worker.x402-arbitrage-node.workers.dev; img-src 'self' data: https://*.paddle.com; font-src 'self' data: https://*.paddle.com; base-uri 'self'; frame-ancestors 'none'
   Cross-Origin-Opener-Policy: unsafe-none
   Cross-Origin-Embedder-Policy: unsafe-none
   Cross-Origin-Resource-Policy: cross-origin
