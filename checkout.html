@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Checkout — Offline Ed25519 License</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.paddle.com/paddle/v2/paddle.js" defer></script>
+  <script src="checkout.js" defer></script>
+</head>
+<body>
+  <main class="legal-wrap">
+    <div class="legal-head">
+      <h1>Instant Offline License Checkout</h1>
+      <a href="./">← Back</a>
+    </div>
+    <section class="legal-sec">
+      <p>Pay with Card, Apple Pay, or Google Pay via Paddle (Merchant of Record). After payment succeeds, you are automatically redirected to your signed Ed25519 offline license key.</p>
+      <div style="margin-top:18px;">
+        <label for="sku" style="display:block;font-size:13px;color:var(--soft);margin-bottom:6px;">Product &amp; Plan</label>
+        <select id="sku" style="width:100%;padding:11px 12px;background:#070a0b;color:var(--text);border:1px solid var(--rule-strong);border-radius:2px;font:14px/1.4 var(--font-mono);"></select>
+      </div>
+      <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+        <button id="payBtn" type="button" style="min-height:44px;padding:11px 22px;background:var(--signal);color:var(--signal-ink);font-weight:650;font-size:15px;border-radius:2px;">Pay with Card / Apple Pay</button>
+        <a id="usdcLink" href="https://polar-license-worker.x402-arbitrage-node.workers.dev/buy" target="_blank" rel="noopener noreferrer" style="min-height:44px;display:inline-flex;align-items:center;padding:10px 16px;border:1px solid var(--rule-strong);border-radius:2px;font-size:14px;color:var(--text);text-decoration:none;">Pay with Base USDC instead</a>
+      </div>
+      <p id="status" role="status" style="margin-top:14px;font:13px/1.4 var(--font-mono);color:var(--amber);min-height:20px;"></p>
+    </section>
+    <footer class="site-legal">
+      <a href="legal.html#pricing">Pricing</a>
+      <a href="legal.html#terms">Terms</a>
+      <a href="legal.html#refund">14-day Refund Policy</a>
+      <a href="legal.html#privacy">Privacy</a>
+      <a href="https://github.com/osukeaso" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </footer>
+  </main>
+</body>
+</html>
